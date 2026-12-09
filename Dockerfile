@@ -46,9 +46,9 @@ COPY docker/nginx.conf /etc/nginx/http.d/default.conf
 # Permisos de escritura para Laravel
 RUN mkdir -p storage/logs storage/framework/sessions \
               storage/framework/views storage/framework/cache/data \
-              bootstrap/cache \
+              bootstrap/cache database/data \
   && chmod -R 775 storage bootstrap/cache \
-  && chown -R www-data:www-data storage bootstrap/cache
+  && chown -R www-data:www-data storage bootstrap/cache database/data
 
 # Copiar y hacer ejecutable el script de arranque
 COPY docker/start.sh /start.sh

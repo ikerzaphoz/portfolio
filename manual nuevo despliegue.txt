@@ -1,6 +1,6 @@
 MANUAL DE DESPLIEGUE - PORTFOLIO IKER
 =====================================
-Servidor: Hetzner ubuntu-4gb-nbg1-1 (116.203.42.29)
+Servidor: Hetzner ubuntu-4gb-nbg1-1 (<IP_DEL_VPS>)
 Dominio:  https://ikerzaphoz.dev
 Ultima actualizacion: 2026-09-29
 
@@ -30,6 +30,7 @@ Ficheros clave en el VPS:
       git commit -m "..." && git push origin main
    El workflow "Deploy" (.github/workflows/deploy.yml) hace:
       a. Build de la imagen con Buildx y push a GHCR (ghcr.io/ikerzaphoz/portfolio:latest + :sha-xxxx)
+      a2. Sube docker-compose.yml del repo a /opt/portfolio (fuente de verdad)
          URL de la corrida en: https://github.com/ikerzaphoz/portfolio/actions
       b. SSH al VPS (usuario "deploy") y ejecuta en /opt/portfolio:
             docker compose pull app
@@ -84,18 +85,18 @@ docker compose restart app               re-arranque rapido
 docker compose up -d                     arrancar si caido
 docker compose down                      parar (mantiene volúmenes)
 docker compose down -v                   OJO: DESTRUYE la base datos, no usar en prod
-Volumenes: portfolio_app-database (sqlite)  portfolio_app-storage (storage/)
+Volumenes: portfolio_app-database (sqlite, montado en database/data)  portfolio_app-storage (storage/)
 
 
 6. BACKUP DE LA BASE DE DATOS
 -----------------------------
 # Backup puntual
-docker exec portfolio-app-1 sh -c "apk add --no-cache sqlite && sqlite3 /var/www/html/database/database.sqlite '.backup /tmp/db.sqlite'"
+docker exec portfolio-app-1 sh -c "apk add --no-cache sqlite && sqlite3 /var/www/html/database/data/database.sqlite '.backup /tmp/db.sqlite'"
 docker cp portfolio-app-1:/tmp/db.sqlite ./db-backup-$(date +%F).sqlite
 
 # Backup diario automatico (cron en el VPS, retencion 14 dias)
 0 4 * * * cd /opt/portfolio && docker exec portfolio-app-1 php artisan down --now 2>/dev/null; \
-  docker exec portfolio-app-1 sqlite3 /var/www/html/database/database.sqlite ".backup /tmp/db.sqlite" && \
+  docker exec portfolio-app-1 sqlite3 /var/www/html/database/data/database.sqlite ".backup /tmp/db.sqlite" && \
   docker cp portfolio-app-1:/tmp/db.sqlite /opt/backups/db-$(date +\%F).sqlite && \
   docker exec portfolio-app-1 php artisan up 2>/dev/null; \
   find /opt/backups -name 'db-*.sqlite' -mtime +14 -delete
@@ -104,7 +105,7 @@ docker cp portfolio-app-1:/tmp/db.sqlite ./db-backup-$(date +%F).sqlite
 
 7. SI QUIERES ANADIR OTRO SUBDOMINIO
 ------------------------------------
-1) Porkbun -> DNS Records -> A subdominio.ikerzaphoz.dev -> 116.203.42.29
+1) Porkbun -> DNS Records -> A subdominio.ikerzaphoz.dev -> <IP_DEL_VPS>
 2) Editar /opt/n8n/Caddyfile y anadir block:
       otro.ikerzaphoz.dev {
           reverse_proxy NOMBRE_CONTENEDOR:PUERTO
@@ -117,10 +118,11 @@ docker cp portfolio-app-1:/tmp/db.sqlite ./db-backup-$(date +%F).sqlite
 
 8. CLAVES / SECRETS GITHUB (Settings > Secrets and variables > Actions)
 ----------------------------------------------------------------------
-VPS_HOST      116.203.42.29
+VPS_HOST      <IP_DEL_VPS>
 VPS_USER      deploy
 VPS_SSH_KEY   clave privada ED25519 (comentada "github-actions-deploy")
-              local: C:\Users\Iker_\.ssh\gha_deploy
+              (guardala solo en tu maquina, nunca en el repo)
+VPS_SSH_FINGERPRINT  huella SHA256 de la clave de host del VPS (ver DEPLOY.md)
 APP_KEY vive en /opt/portfolio/.env del servidor (NO versionar)
 
 

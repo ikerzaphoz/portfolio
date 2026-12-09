@@ -1,7 +1,7 @@
 # Migración de Google Cloud Run → VPS Hetzner
 
 Guía completa para mover el portfolio de Cloud Run a un VPS de Hetzner con Docker Compose.
-*(MIGRACIÓN COMPLETADA — VPS `ubuntu-4gb-nbg1-1`, 116.203.42.29)*
+*(MIGRACIÓN COMPLETADA — VPS `ubuntu-4gb-nbg1-1`)*
 
 ## Arquitectura real (pos-migración)
 
@@ -82,9 +82,10 @@ EOF
 chmod 600 /opt/portfolio/.env
 ```
 
-> La APP_KEY actual está en `.env.production` del repo. Si prefieres una nueva:
-> `docker compose run --rm app php artisan key:generate --show`
-> ⚠️ Cambiarla invalida sesiones/cifrado previos.
+> ⚠️ La APP_KEY antigua estuvo versionada en el historial público del repo:
+> **considérala comprometida** y usa siempre una nueva:
+> `docker compose run --rm --no-deps app php artisan key:generate --show`
+> (cambiarla solo invalida sesiones/cookies previas).
 
 ## 4. Primer arranque
 
@@ -117,6 +118,7 @@ Si el repo es público (este lo es), no hace falta login.
 | Secret           | Valor                                                       |
 | ---------------- | ----------------------------------------------------------- |
 | `VPS_HOST`       | IP del VPS                                                   |
+| `VPS_SSH_FINGERPRINT` | Huella SHA256 de la clave de host (obligatoria, ver abajo) |
 | `VPS_USER`       | `deploy` (usuario no-root con docker group)                  |
 | `VPS_SSH_KEY`    | Clave privada ED25519 generada para el deploy (sin passphrase) |
 
@@ -195,3 +197,20 @@ gcloud artifacts repositories delete cloud-run-source-deploy --location=europe-s
 ---
 
 **Fuente de verdad de los ficheros**: todos viven en el repo; el VPS solo necesita `docker-compose.yml`, `.env` (tiny) y `docker/caddy/Caddyfile`.
+
+## Huella SSH del host (`VPS_SSH_FINGERPRINT`)
+
+El workflow de deploy **falla si este secreto no existe**: así se verifica que se
+conecta a tu VPS y no a un intermediario (MITM). Obténla **dentro del VPS**
+(consola de Hetzner o tu SSH habitual), no desde la red:
+
+```bash
+ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub | awk '{print $2}'
+# → SHA256:xxxxxxxx...   (pega el valor completo, con el prefijo SHA256:)
+```
+
+## Volumen de la base de datos
+
+El volumen `portfolio_app-database` se monta en `/var/www/html/database/data`
+(solo contiene `database.sqlite`). Las migraciones y seeders vienen siempre de
+la imagen, así que cada deploy aplica las migraciones nuevas.
