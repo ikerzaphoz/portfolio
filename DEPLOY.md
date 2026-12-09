@@ -205,9 +205,12 @@ conecta a tu VPS y no a un intermediario (MITM). Obténla **dentro del VPS**
 (consola de Hetzner o tu SSH habitual), no desde la red:
 
 ```bash
-ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub | awk '{print $2}'
-# → SHA256:xxxxxxxx...   (pega el valor completo, con el prefijo SHA256:)
+ssh-keygen -lf /etc/ssh/ssh_host_ecdsa_key.pub
+# → 256 SHA256:xxxxxxxx... root@host (ECDSA)  → pega solo "SHA256:xxxxxxxx..."
 ```
+
+> Usa la clave **ECDSA**, no la ED25519: las acciones `appleboy/*` (Go `x/crypto/ssh`)
+> negocian ECDSA antes que ED25519, así que el servidor les presenta esa clave.
 
 ## Volumen de la base de datos
 
