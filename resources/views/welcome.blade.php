@@ -18,7 +18,7 @@
             "jobTitle": "Programador Full-Stack Senior",
             "description": "Programador Full-Stack Senior con más de 10 años transformando modelos de negocio tradicionales en plataformas e-commerce potentes. Especialista en PHP, PrestaShop, Laravel y arquitectura a medida.",
             "url": "{{ url('/') }}",
-            "email": "hola@ikerzaphoz.dev",
+            "email": "ikerzaphoz@gmail.com",
             "telephone": "+34677874951",
             "sameAs": [
                 "https://linkedin.com/in/ikerzaphoz",
