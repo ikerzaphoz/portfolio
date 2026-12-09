@@ -28,7 +28,7 @@ class DatabaseSeeder extends Seeder
         ];
 
         foreach ($tags as $tag) {
-            Tag::firstOrCreate(['slug' => $tag['slug']], $tag);
+            Tag::updateOrCreate(['slug' => $tag['slug']], $tag);
         }
 
         // ── Proyectos Reales ─────────────────────────────────────────────────
@@ -65,13 +65,15 @@ class DatabaseSeeder extends Seeder
             $tagSlugs = $data['tags'];
             unset($data['tags']);
 
-            $project = Project::firstOrCreate(
+            // updateOrCreate + sync: el seeder es la fuente de verdad del contenido,
+            // así los cambios en este fichero se reflejan en cada despliegue.
+            $project = Project::updateOrCreate(
                 ['slug' => $data['slug']],
                 $data
             );
 
             $tagIds = Tag::whereIn('slug', $tagSlugs)->pluck('id');
-            $project->tags()->syncWithoutDetaching($tagIds);
+            $project->tags()->sync($tagIds);
         }
     }
 }

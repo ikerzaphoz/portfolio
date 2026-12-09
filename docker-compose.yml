@@ -9,7 +9,9 @@ services:
       # .env junto a docker-compose.yml en el VPS: APP_KEY=base64:...
       APP_KEY: ${APP_KEY:?APP_KEY requerido en .env del VPS (ver DEPLOY.md)}
     volumes:
-      - app-database:/var/www/html/database
+      # Solo el fichero SQLite vive en el volumen; migrations/ y seeders/ vienen
+      # siempre de la imagen (si no, las migraciones nuevas nunca se aplicarían).
+      - app-database:/var/www/html/database/data
       - app-storage:/var/www/html/storage
     networks:
       default: {}

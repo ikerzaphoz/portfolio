@@ -29,6 +29,9 @@ class ProjectService
 
     public function getProjectBySlug(string $slug): Project
     {
-        return Project::with('tags')->where('slug', $slug)->firstOrFail();
+        return Project::with('tags')
+            ->where('slug', $slug)
+            ->where('status', 'published')
+            ->firstOrFail();
     }
 }

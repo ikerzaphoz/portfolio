@@ -9,7 +9,8 @@ if [ ! -f .env ]; then
 fi
 
 # Inicializar la base de datos SQLite si no existe (el directorio viene del volumen app-database)
-DB_PATH="/var/www/html/database/database.sqlite"
+DB_PATH="/var/www/html/database/data/database.sqlite"
+mkdir -p "$(dirname "$DB_PATH")"
 if [ ! -f "$DB_PATH" ]; then
     touch "$DB_PATH"
 fi
@@ -19,7 +20,8 @@ chown -R www-data:www-data database storage bootstrap/cache 2>/dev/null || true
 
 # Migrar (idempotente: safe en arranques posteriores)
 php artisan migrate --force
-php artisan db:seed --force 2>/dev/null || true
+# Seeder idempotente (updateOrCreate). Si falla, se registra en logs pero no tumba el arranque.
+php artisan db:seed --force || echo "[start.sh] AVISO: db:seed ha fallado" >&2
 
 # Cache de config/rutas/views para producción
 php artisan config:cache
