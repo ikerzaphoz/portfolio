@@ -268,13 +268,13 @@
                             677 874 951
                         </a>
 
-                        <a href="mailto:hola@ikerzaphoz.dev"
+                        <a href="mailto:ikerzaphoz@gmail.com"
                             class="flex items-center gap-2 text-slate-500 hover:text-indigo-400 transition-colors text-sm group">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                             </svg>
-                            hola@ikerzaphoz.dev
+                            ikerzaphoz@gmail.com
                         </a>
                         <a href="https://linkedin.com/in/ikerzaphoz" target="_blank" rel="noopener noreferrer"
                             class="flex items-center gap-2 text-slate-500 hover:text-indigo-400 transition-colors text-sm group">
