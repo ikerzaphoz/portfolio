@@ -14,6 +14,11 @@ return [
     |
     */
 
+    // Destinatario del formulario de contacto. Solo se define en el .env del servidor.
+    'contact' => [
+        'to' => env('CONTACT_TO'),
+    ],
+
     'postmark' => [
         'token' => env('POSTMARK_TOKEN'),
     ],

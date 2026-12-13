@@ -11,7 +11,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
-        //
+        // La app solo es accesible a través del Caddy edge (red Docker interna, sin puertos
+        // publicados): se confía en su X-Forwarded-For para obtener la IP real del visitante
+        // (necesaria para el límite de envíos del formulario de contacto).
+        $middleware->trustProxies(at: '*');
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //

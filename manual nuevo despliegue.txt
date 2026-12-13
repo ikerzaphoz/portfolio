@@ -20,7 +20,8 @@ Internet
 
 Ficheros clave en el VPS:
    /opt/portfolio/docker-compose.yml   (definicion del stack del portfolio)
-   /opt/portfolio/.env                 (APP_KEY + SITE_DOMAIN, permisos 600)
+   /opt/portfolio/.env                 (APP_KEY, SITE_DOMAIN y email del formulario
+                                        CONTACT_TO / MAIL_*; permisos 600, ver DEPLOY.md)
    /opt/n8n/Caddyfile                  (edge routes de ambos dominios)
 
 

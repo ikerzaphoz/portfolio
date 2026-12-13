@@ -8,6 +8,16 @@ services:
     environment:
       # .env junto a docker-compose.yml en el VPS: APP_KEY=base64:...
       APP_KEY: ${APP_KEY:?APP_KEY requerido en .env del VPS (ver DEPLOY.md)}
+      # Formulario de contacto (valores solo en /opt/portfolio/.env del VPS, nunca en el repo)
+      CONTACT_TO: ${CONTACT_TO:-}
+      MAIL_MAILER: smtp
+      MAIL_HOST: ${MAIL_HOST:-smtp.gmail.com}
+      MAIL_PORT: ${MAIL_PORT:-587}
+      MAIL_ENCRYPTION: tls
+      MAIL_USERNAME: ${MAIL_USERNAME:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      MAIL_FROM_ADDRESS: ${MAIL_FROM_ADDRESS:-}
+      MAIL_FROM_NAME: ${MAIL_FROM_NAME:-Portfolio}
     volumes:
       # Solo el fichero SQLite vive en el volumen; migrations/ y seeders/ vienen
       # siempre de la imagen (si no, las migraciones nuevas nunca se aplicarían).

@@ -13,7 +13,20 @@ RUN composer install \
       --optimize-autoloader
 
 # ──────────────────────────────────────────────────────────────────────────────
-# Stage 2 – imagen final de producción
+# Stage 2 – CSS compilado con Tailwind (sin CDN en producción)
+# ──────────────────────────────────────────────────────────────────────────────
+FROM node:22-alpine AS assets
+
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci --no-audit --no-fund
+COPY tailwind.config.js ./
+COPY resources ./resources
+COPY app ./app
+RUN npm run build:css
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Stage 3 – imagen final de producción
 # ──────────────────────────────────────────────────────────────────────────────
 FROM php:8.2-fpm-alpine
 
@@ -39,6 +52,9 @@ COPY . .
 
 # Copiar dependencias del vendor stage
 COPY --from=vendor /app/vendor ./vendor
+
+# CSS compilado
+COPY --from=assets /app/public/css/app.css ./public/css/app.css
 
 # Configuración de Nginx
 COPY docker/nginx.conf /etc/nginx/http.d/default.conf

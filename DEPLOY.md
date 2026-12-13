@@ -217,3 +217,25 @@ ssh-keygen -lf /etc/ssh/ssh_host_ecdsa_key.pub
 El volumen `portfolio_app-database` se monta en `/var/www/html/database/data`
 (solo contiene `database.sqlite`). Las migraciones y seeders vienen siempre de
 la imagen, así que cada deploy aplica las migraciones nuevas.
+
+## Formulario de contacto (email)
+
+El destinatario y las credenciales SMTP **solo** viven en `/opt/portfolio/.env` del VPS
+(nunca en el repo ni en la web). Con Gmail:
+
+1. Activa la verificación en dos pasos en tu cuenta de Google.
+2. Crea una **contraseña de aplicación** en https://myaccount.google.com/apppasswords
+3. Añade al `.env` del VPS:
+
+```bash
+CONTACT_TO=tu-correo@gmail.com
+MAIL_USERNAME=tu-correo@gmail.com
+MAIL_PASSWORD=xxxxxxxxxxxxxxxx   # contraseña de aplicación (16 letras, sin espacios)
+MAIL_FROM_ADDRESS=tu-correo@gmail.com
+```
+
+4. `cd /opt/portfolio && docker compose up -d app`
+
+Se usa `smtp.gmail.com:587` (STARTTLS); Hetzner bloquea por defecto los puertos 25 y 465
+pero no el 587. Si falta `CONTACT_TO` o falla el envío, el formulario muestra un error
+al visitante y en los logs solo queda el tipo de fallo (nunca los datos del mensaje).

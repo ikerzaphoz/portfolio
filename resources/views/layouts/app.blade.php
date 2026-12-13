@@ -35,37 +35,10 @@
     <meta name="twitter:image" content="@yield('og_image', asset('images/logo.png'))">
     <meta name="twitter:image:alt" content="@yield('og_image_alt', 'Iker Zapata — Programador Full-Stack Senior')">
 
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'system-ui', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
-                    },
-                    colors: {
-                        accent: {
-                            DEFAULT: '#6366f1',
-                            hover: '#4f46e5',
-                            muted: '#6366f120',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
-        rel="stylesheet">
-
-    <!-- Alpine.js -->
-    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <!-- Estilos, tipografías y scripts servidos desde este mismo servidor (sin terceros) -->
+    <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/app.css?v={{ @filemtime(public_path('css/app.css')) }}">
+    <script defer src="/js/alpine-3.17.6.min.js"></script>
 
     <style>
         body {
@@ -131,7 +104,7 @@
     <!-- NAVBAR -->
     <header x-data="{ open: false, scrolled: false }"
         x-init="window.addEventListener('scroll', () => { scrolled = window.scrollY > 20 })"
-        :class="scrolled ? 'bg-zinc-950/95 backdrop-blur-md border-b border-slate-800/60 shadow-xl shadow-black/20' : 'bg-transparent'"
+        :class="(scrolled || open) ? 'bg-zinc-950/95 backdrop-blur-md border-b border-slate-800/60 shadow-xl shadow-black/20' : 'bg-transparent'"
         class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
         <nav class="max-w-6xl mx-auto px-6 py-4">
             <div class="flex items-center justify-between">
@@ -231,7 +204,9 @@
     </main>
 
     <!-- FOOTER -->
-    <footer id="contacto" class="border-t border-slate-800 bg-zinc-950 mt-auto">
+    @include('partials.contact-form')
+
+    <footer class="border-t border-slate-800 bg-zinc-950 mt-auto">
         <div class="max-w-6xl mx-auto px-6 py-16">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
 
@@ -252,30 +227,17 @@
                         <li><a href="{{ route('projects.index', [], false) }}"
                                 class="text-slate-500 hover:text-indigo-400 text-sm transition-colors">Proyectos</a>
                         </li>
+                        <li><a href="#contacto"
+                                class="text-slate-500 hover:text-indigo-400 text-sm transition-colors">Contacto</a></li>
+                        <li><a href="{{ route('privacy', [], false) }}"
+                                class="text-slate-500 hover:text-indigo-400 text-sm transition-colors">Política de privacidad</a></li>
                     </ul>
                 </div>
 
                 <!-- Contact -->
                 <div class="space-y-4">
-                    <h4 class="text-slate-300 font-medium text-sm uppercase tracking-wider">Contacto</h4>
+                    <h4 class="text-slate-300 font-medium text-sm uppercase tracking-wider">Redes</h4>
                     <div class="flex flex-col gap-3">
-                        <a href="tel:+34677874951"
-                            class="flex items-center gap-2 text-slate-500 hover:text-indigo-400 transition-colors text-sm group">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.129a11.042 11.042 0 005.516 5.516l1.129-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                            </svg>
-                            677 874 951
-                        </a>
-
-                        <a href="mailto:ikerzaphoz@gmail.com"
-                            class="flex items-center gap-2 text-slate-500 hover:text-indigo-400 transition-colors text-sm group">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                            </svg>
-                            ikerzaphoz@gmail.com
-                        </a>
                         <a href="https://linkedin.com/in/ikerzaphoz" target="_blank" rel="noopener noreferrer"
                             class="flex items-center gap-2 text-slate-500 hover:text-indigo-400 transition-colors text-sm group">
                             <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
@@ -283,6 +245,13 @@
                                     d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
                             </svg>
                             LinkedIn
+                        </a>
+                        <a href="https://github.com/ikerzaphoz/" target="_blank" rel="noopener noreferrer"
+                            class="flex items-center gap-2 text-slate-500 hover:text-indigo-400 transition-colors text-sm group">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 .296c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+                            </svg>
+                            GitHub
                         </a>
                     </div>
                 </div>
