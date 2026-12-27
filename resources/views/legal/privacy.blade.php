@@ -83,7 +83,7 @@
                 </p>
             </div>
 
-            <p class="text-sm text-slate-500">Última actualización: 13 de diciembre de 2026.</p>
+            <p class="text-sm text-slate-400">Última actualización: 13 de diciembre de 2026.</p>
         </div>
     </div>
 </section>

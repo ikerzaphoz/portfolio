@@ -25,6 +25,9 @@ class DatabaseSeeder extends Seeder
             ['name' => 'Docker',       'slug' => 'docker'],
             ['name' => 'API REST',     'slug' => 'api-rest'],
             ['name' => 'jQuery',       'slug' => 'jquery'],
+            ['name' => 'SQL',          'slug' => 'sql'],
+            ['name' => 'CSS',          'slug' => 'css'],
+            ['name' => 'HTML',         'slug' => 'html'],
         ];
 
         foreach ($tags as $tag) {
@@ -40,7 +43,7 @@ class DatabaseSeeder extends Seeder
                 'problem'     => 'La empresa operaba con procesos menos automatizados, lo que limitaba los tiempos en la gestión de pedidos con sus clientes B2B.',
                 'solution'    => 'Desarrollo completo de la plataforma, desde la toma de requisitos con la empresa y el cliente hasta el despliegue en producción. Automatización de flujos de trabajo mediante la integración de sistemas internos, reduciendo los tiempos operativos y eliminando algunos procesos manuales.',
                 'results'     => 'La plataforma pasó a generar el 60% de las ventas totales de la empresa. Reducción significativa de tiempos operativos gracias a la automatización. Mejora directa de la experiencia del cliente B2B con autogestión de pedidos.',
-                'stack'       => json_encode(['PHP', 'SQL', 'JavaScript', 'API REST', 'jQuery', 'CSS', 'HTML']),
+                'stack'       => ['PHP', 'SQL', 'JavaScript', 'API REST', 'jQuery', 'CSS', 'HTML'],
                 'is_featured' => true,
                 'status'      => 'published',
                 'order'       => 1,
@@ -53,7 +56,7 @@ class DatabaseSeeder extends Seeder
                 'problem'     => 'Los clientes necesitaban funcionalidades específicas que no cubrían los módulos estándar del mercado, así como soporte técnico especializado y comunicación directa sin intermediarios.',
                 'solution'    => 'Desarrollé módulos personalizados adaptados a los requisitos concretos de cada cliente. Comunicación directa con clientes finales para la toma de requisitos, soporte técnico y resolución de incidencias.',
                 'results'     => 'Entrega de soluciones a medida que los productos estándar del mercado no podían cubrir. Alta satisfacción del cliente gracias al soporte técnico directo y especializado.',
-                'stack'       => json_encode(['PHP', 'SQL', 'JavaScript', 'API REST', 'jQuery', 'CSS', 'HTML']),
+                'stack'       => ['PHP', 'SQL', 'JavaScript', 'API REST', 'jQuery', 'CSS', 'HTML'],
                 'is_featured' => true,
                 'status'      => 'published',
                 'order'       => 2,

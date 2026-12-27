@@ -3,7 +3,7 @@
 @section('title', 'Iker Zapata — Full-Stack Senior | PHP & E-commerce')
 @section('meta_description', 'Programador Full-Stack Senior con más de 10 años transformando modelos de negocio tradicionales en plataformas e-commerce potentes. Especialista en PHP, PrestaShop, Laravel y arquitectura a medida.')
 @section('canonical', url('/'))
-@section('og_image', asset('images/logo.png'))
+@section('og_image', asset('images/og-image.png'))
 @section('og_image_alt', 'Iker Zapata — Programador Full-Stack Senior PHP & E-commerce')
 
 @section('schema')
@@ -119,7 +119,7 @@
             @empty
                 <div class="col-span-full py-20 text-center space-y-4">
                     <div class="text-slate-700 font-mono text-4xl">404</div>
-                    <p class="text-slate-500">No hay proyectos aún. Ejecuta <code class="font-mono bg-slate-800 text-indigo-400 px-1.5 py-0.5 rounded text-sm">php artisan db:seed</code></p>
+                    <p class="text-slate-400">No hay proyectos aún. Ejecuta <code class="font-mono bg-slate-800 text-indigo-400 px-1.5 py-0.5 rounded text-sm">php artisan db:seed</code></p>
                 </div>
             @endforelse
         </div>
@@ -160,7 +160,7 @@
                         </svg>
                     </div>
                     <h3 class="font-semibold text-slate-200 group-hover:text-indigo-300 transition-colors">{{ $item['title'] }}</h3>
-                    <p class="text-slate-500 text-sm leading-relaxed">{{ $item['desc'] }}</p>
+                    <p class="text-slate-400 text-sm leading-relaxed">{{ $item['desc'] }}</p>
                 </div>
             @endforeach
         </div>
@@ -188,11 +188,11 @@
                     <div class="group p-6 bg-slate-900 border border-slate-800 rounded-xl hover:border-indigo-500/40 transition-all duration-300">
                         <div class="flex flex-col sm:flex-row sm:items-center gap-2 mb-1">
                             <h3 class="text-slate-100 font-semibold text-lg">Programador web senior</h3>
-                            <span class="hidden sm:block text-slate-600">·</span>
+                            <span class="hidden sm:block text-slate-400">·</span>
                             <span class="text-indigo-400 font-mono text-sm">ENTRECORTINAS S.L.U</span>
-                            <span class="text-slate-600 text-sm">| Granada</span>
+                            <span class="text-slate-400 text-sm">| Granada</span>
                         </div>
-                        <p class="text-xs font-mono text-slate-500 mb-4">Marzo 2017 – Actualmente</p>
+                        <p class="text-xs font-mono text-slate-400 mb-4">Marzo 2017 – Actualmente</p>
                         <ul class="space-y-2 text-slate-400 text-sm leading-relaxed">
                             <li class="flex gap-2"><span class="text-indigo-400 shrink-0 mt-0.5">→</span>Desarrollo integral de una plataforma B2B/Marketplace, logrando que el mayor porcentaje de las ventas totales de la compañía se realicen a través de este canal.</li>
                             <li class="flex gap-2"><span class="text-indigo-400 shrink-0 mt-0.5">→</span>Implementación de automatización y optimización de flujos de trabajo mediante la integración de sistemas internos, reduciendo los tiempos operativos.</li>
@@ -208,11 +208,11 @@
                     <div class="group p-6 bg-slate-900 border border-slate-800 rounded-xl hover:border-indigo-500/40 transition-all duration-300">
                         <div class="flex flex-col sm:flex-row sm:items-center gap-2 mb-1">
                             <h3 class="text-slate-100 font-semibold text-lg">Programador web junior</h3>
-                            <span class="hidden sm:block text-slate-600">·</span>
+                            <span class="hidden sm:block text-slate-400">·</span>
                             <span class="text-indigo-400 font-mono text-sm">iwOS S.L.</span>
-                            <span class="text-slate-600 text-sm">| Granada</span>
+                            <span class="text-slate-400 text-sm">| Granada</span>
                         </div>
-                        <p class="text-xs font-mono text-slate-500 mb-4">Febrero 2015 – Noviembre 2016</p>
+                        <p class="text-xs font-mono text-slate-400 mb-4">Febrero 2015 – Noviembre 2016</p>
                         <ul class="space-y-2 text-slate-400 text-sm leading-relaxed">
                             <li class="flex gap-2"><span class="text-indigo-400 shrink-0 mt-0.5">→</span>Desarrollo y mantenimiento de módulos front-end y back-end para plataformas de negocio online.</li>
                             <li class="flex gap-2"><span class="text-indigo-400 shrink-0 mt-0.5">→</span>Colaboración activa en el soporte técnico y comunicación con clientes finales.</li>
@@ -242,7 +242,7 @@
                 <div class="group p-6 bg-slate-900 border border-slate-800 rounded-xl hover:border-indigo-500/40 transition-all duration-300 space-y-3">
                     <span class="font-mono text-2xl font-bold text-indigo-400">{{ $edu['year'] }}</span>
                     <h3 class="font-semibold text-slate-200 group-hover:text-indigo-300 transition-colors leading-snug">{{ $edu['title'] }}</h3>
-                    <p class="text-slate-500 text-sm">{{ $edu['center'] }}</p>
+                    <p class="text-slate-400 text-sm">{{ $edu['center'] }}</p>
                 </div>
             @endforeach
         </div>

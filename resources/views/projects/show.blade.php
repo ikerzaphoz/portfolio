@@ -4,7 +4,7 @@
 @section('meta_description', \Illuminate\Support\Str::limit($project->description ?: 'Caso de estudio real de Iker Zapata, Programador Full-Stack Senior especialista en PHP y e-commerce.', 160))
 @section('canonical', route('projects.show', $project->slug))
 @section('og_type', 'article')
-@section('og_image', $project->cover_image ? asset($project->cover_image) : asset('images/logo.png'))
+@section('og_image', $project->cover_image ? asset($project->cover_image) : asset('images/og-image.png'))
 @section('og_image_alt', $project->title . ' — Caso de estudio por Iker Zapata')
 
 @section('schema')
@@ -68,7 +68,7 @@
     <div class="relative max-w-4xl mx-auto px-6">
 
         {{-- Breadcrumb --}}
-        <nav class="flex items-center gap-2 text-sm font-mono text-slate-600 mb-8">
+        <nav class="flex items-center gap-2 text-sm font-mono text-slate-400 mb-8">
             <a href="{{ route('home', [], false) }}" class="hover:text-slate-400 transition-colors">~</a>
             <span>/</span>
             <a href="{{ route('projects.index', [], false) }}" class="hover:text-slate-400 transition-colors">proyectos</a>
@@ -98,7 +98,7 @@
         @php $stack = is_array($project->stack) ? $project->stack : []; @endphp
         @if(!empty($stack))
             <div class="mt-8 space-y-3">
-                <p class="text-xs font-mono text-slate-600 uppercase tracking-wider">Stack tecnológico</p>
+                <p class="text-xs font-mono text-slate-400 uppercase tracking-wider">Stack tecnológico</p>
                 <div class="flex flex-wrap gap-2">
                     @foreach($stack as $tech)
                         <span class="font-mono text-sm text-indigo-300 bg-slate-900 border border-slate-700 px-3 py-1.5 rounded-lg hover:border-indigo-500/50 transition-colors">
@@ -135,7 +135,7 @@
         @if($project->tags->count() > 0)
             <div class="mt-6 flex flex-wrap gap-2">
                 @foreach($project->tags as $tag)
-                    <span class="text-xs text-slate-500 bg-slate-800/60 px-2.5 py-1 rounded-md">
+                    <span class="text-xs text-slate-400 bg-slate-800/60 px-2.5 py-1 rounded-md">
                         #{{ $tag->name }}
                     </span>
                 @endforeach
@@ -161,7 +161,7 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
                                 </svg>
                             </div>
-                            <h2 class="text-sm font-mono text-slate-500 uppercase tracking-wider">El Problema</h2>
+                            <h2 class="text-sm font-mono text-slate-400 uppercase tracking-wider">El Problema</h2>
                         </div>
                         <div class="pl-11">
                             <p class="text-slate-300 leading-relaxed text-lg">
@@ -180,7 +180,7 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
                                 </svg>
                             </div>
-                            <h2 class="text-sm font-mono text-slate-500 uppercase tracking-wider">La Solución</h2>
+                            <h2 class="text-sm font-mono text-slate-400 uppercase tracking-wider">La Solución</h2>
                         </div>
                         <div class="pl-11">
                             <p class="text-slate-300 leading-relaxed text-lg">
@@ -199,7 +199,7 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
                                 </svg>
                             </div>
-                            <h2 class="text-sm font-mono text-slate-500 uppercase tracking-wider">Resultados Tangibles</h2>
+                            <h2 class="text-sm font-mono text-slate-400 uppercase tracking-wider">Resultados Tangibles</h2>
                         </div>
                         <div class="pl-11">
                             <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 border-l-2 border-l-green-500/50">
@@ -218,7 +218,7 @@
                 {{-- Stack completo --}}
                 @if(!empty($stack))
                     <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 space-y-4">
-                        <h3 class="text-xs font-mono text-slate-500 uppercase tracking-wider">Stack Completo</h3>
+                        <h3 class="text-xs font-mono text-slate-400 uppercase tracking-wider">Stack Completo</h3>
                         <ul class="space-y-2">
                             @foreach($stack as $tech)
                                 <li class="flex items-center gap-2">
@@ -233,7 +233,7 @@
                 {{-- Tags --}}
                 @if($project->tags->count() > 0)
                     <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 space-y-4">
-                        <h3 class="text-xs font-mono text-slate-500 uppercase tracking-wider">Etiquetas</h3>
+                        <h3 class="text-xs font-mono text-slate-400 uppercase tracking-wider">Etiquetas</h3>
                         <div class="flex flex-wrap gap-2">
                             @foreach($project->tags as $tag)
                                 <span class="text-xs text-slate-400 bg-slate-800 px-2.5 py-1 rounded-md font-mono">
@@ -246,10 +246,10 @@
 
                 {{-- Meta --}}
                 <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 space-y-4">
-                    <h3 class="text-xs font-mono text-slate-500 uppercase tracking-wider">Datos</h3>
+                    <h3 class="text-xs font-mono text-slate-400 uppercase tracking-wider">Datos</h3>
                     <dl class="space-y-3">
                         <div>
-                            <dt class="text-xs text-slate-600 font-mono">Estado</dt>
+                            <dt class="text-xs text-slate-400 font-mono">Estado</dt>
                             <dd class="mt-0.5">
                                 <span class="inline-flex items-center gap-1.5 text-xs font-mono">
                                     <span class="w-1.5 h-1.5 rounded-full {{ $project->status === 'published' ? 'bg-green-400' : 'bg-yellow-400' }}"></span>
@@ -259,7 +259,7 @@
                         </div>
                         @if($project->is_featured)
                             <div>
-                                <dt class="text-xs text-slate-600 font-mono">Visibilidad</dt>
+                                <dt class="text-xs text-slate-400 font-mono">Visibilidad</dt>
                                 <dd class="mt-0.5 text-xs text-indigo-400 font-mono">Destacado</dd>
                             </div>
                         @endif
@@ -274,7 +274,7 @@
 <section class="py-16 border-t border-slate-800 bg-zinc-950">
     <div class="max-w-4xl mx-auto px-6">
         <a href="{{ route('projects.index', [], false) }}"
-           class="inline-flex items-center gap-2 text-slate-500 hover:text-indigo-400 transition-colors text-sm font-mono group">
+           class="inline-flex items-center gap-2 text-slate-400 hover:text-indigo-400 transition-colors text-sm font-mono group">
             <svg class="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 17l-5-5m0 0l5-5m-5 5h12"/>
             </svg>

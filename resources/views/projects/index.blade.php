@@ -59,7 +59,7 @@
             @empty
                 <div class="col-span-full py-20 text-center space-y-4">
                     <div class="text-slate-700 font-mono text-4xl">[]</div>
-                    <p class="text-slate-500 text-sm">No hay proyectos todavía.</p>
+                    <p class="text-slate-400 text-sm">No hay proyectos todavía.</p>
                 </div>
             @endforelse
         </div>

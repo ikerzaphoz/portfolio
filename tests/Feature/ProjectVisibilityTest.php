@@ -41,4 +41,23 @@ class ProjectVisibilityTest extends TestCase
         $this->assertSame($count, Project::count());
         $this->assertSame($originalTitle, $project->fresh()->title);
     }
+
+    public function test_seeded_projects_show_their_stack_as_badges(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+        $project = Project::firstOrFail();
+
+        $this->assertIsArray($project->stack);
+        $this->assertContains('PHP', $project->stack);
+        $this->assertTrue($project->tags->pluck('slug')->contains('sql'));
+
+        $html = $this->get('/')->getContent();
+        $this->assertStringNotContainsString('[&quot;PHP', $html);
+        $this->assertStringNotContainsString('["PHP","SQL"', $html);
+    }
+
+    public function test_unknown_page_shows_custom_404(): void
+    {
+        $this->get('/no-existe')->assertNotFound()->assertSee('Esta página no existe');
+    }
 }
